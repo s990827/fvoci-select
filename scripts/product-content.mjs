@@ -11,6 +11,13 @@ const expansion=(await fs.readFile('data/catalog-expansion.tsv','utf8')).trim().
  useZh:'使用方式與注意事項請依商品包裝及賣場說明確認。',useEn:'Follow the product packaging and listing instructions.',sourceUrl:url,sourceLabel:'海莉蝦皮商品頁 / Hailey on Shopee'};
 });
 const descriptions=new Map((await fs.readFile('data/expansion-descriptions.tsv','utf8')).trim().split(/\r?\n/).map(line=>{const [id,...fields]=line.split('|');return [id,fields];}));
+const highlights=new Map((await fs.readFile('data/card-highlights.tsv','utf8')).trim().split(/\r?\n/).map(line=>{const [id,...fields]=line.split('|');return [id,fields];}));
+export function cardHighlight(p,lang,notes){
+ const en=lang==='en', explicit=highlights.get(p.id);
+ if(explicit)return explicit[en?1:0];
+ const tags=notes?.[en?3:1]?.split('｜').map(x=>x.trim()).filter(x=>x&&x!==p.name&&x!==p.en)||[];
+ return tags.slice(0,2).join(' · ')||(en?'Explore product features':'查看商品特色');
+}
 for(const p of expansion){
  const d=descriptions.get(p.id);if(!d||d.length!==4)throw Error('Missing description '+p.id);
  p.notes=[d[0],p.name,d[2],p.en];
