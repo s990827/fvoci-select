@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.env*
+!.env.example
+*.log
+scripts/github-init.mjs
+scripts/harvest.mjs
+work-preview/
+work-before-mobile.png

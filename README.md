@@ -1,0 +1,38 @@
+# Hailey Select 海莉代購
+
+海莉代購（蝦皮帳號 fvoci）的繁體中文／英文商品介紹網站。與其他同名賣場無關。
+
+## 本機建立
+
+需要 Node.js 20 或以上，沒有前端套件安裝需求。
+
+```sh
+npm run assets
+npm run build
+npm test
+npm run preview
+```
+
+商品來源：使用者指定的 https://shopee.tw/fvoci ，擷取時可見的48項商品，並非全賣場完整匯出。商品圖片僅採用該賣場商品主圖。各商品提供中英文特色、用途、規格與參考售價；價格與庫存未即時同步，最終價格於蝦皮結帳確認。不宣稱有貨，也未將蝦皮評價冒用為本站評價。
+
+商品介紹圖由原商品主圖與已取得的賣場資訊整理，標示為海莉代購重點整理，並非品牌原廠詳情長圖。完整蝦皮詳情頁需要登入，目前尚未取得全部介紹長圖。
+
+## Cloudflare Pages
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node version: 22
+- 環境變數 `SITE_URL`：正式網址，例如 `https://fvoci-select.pages.dev`。換網域後必須更新並重新部署，讓canonical、hreflang、sitemap一致。
+- CLI：`npx wrangler pages deploy dist --project-name fvoci-select`
+
+若由Dashboard連結GitHub部署，選這個獨立倉庫，勿選含工作或投資檔案的其他資料夾。GitHub本身保留原始碼，網站由Cloudflare提供服務。
+
+## 維護
+
+1. 商品原始資料在 `data/products-source.json`，公開中英文短名與分類規則在 `scripts/build.mjs`。
+2. 更新商品或刪除下架商品時，同步調整中英文名稱陣列與 `data/product-notes.json`，執行build及test。新增商品必須同步建立中英文說明。
+3. 有新商品圖片時先執行assets。圖片以本地檔案提供，不依賴訪客能否讀取蝦皮圖片站。
+4. 每個商品、分類與選購筆記都有可直接讀取的HTML，無須JavaScript才出現內容。搜尋與篩選是漸進增強功能。
+5. 上線後以Google Search Console驗證網站並提交 `/sitemap.xml`。技術可收錄不代表保證收錄、排名或成交。
+6. 本站只導流蝦皮，不收款、不蒐集訂單，也不承諾國際配送。未啟用追蹤器或廣告Cookie。字型使用系統字型，無外部字型請求。
+7. 背景介面驗證：預覽啟動後執行 `node scripts/visual-check.mjs`，需能存取既有工作區的 Playwright。檢查三種寬度、搜尋、篩選、排序、圖片及卡片重疊，截圖保存在不入庫的 `work-preview/`。
