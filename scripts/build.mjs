@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import {attachNotes,productCard,refinePage,makeInfographics} from './refine.mjs';
-const origin=(process.env.SITE_URL||'https://fvoci-select.pages.dev').replace(/\/$/,'');
+const origin=(process.env.SITE_URL||'https://hailey-select.pages.dev').replace(/\/$/,'');
 const source=JSON.parse(await fs.readFile('data/products-source.json','utf8'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shop='https://shopee.tw/fvoci';
