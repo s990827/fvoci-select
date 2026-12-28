@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-12-28",
+  "sourceUrl": "https://shopee.tw/fvoci?page=0&sortBy=sales&tab=0",
+  "basis": "Shopee sales-sort order; displayed sales are monthly unless explicitly labelled sold",
+  "top20": ["44551672286","26230130495","43621777870","53951635719","46100136765","46015005222","29828303689","29556337853","28885735258","25520395476","25205311545","25070786064","55854103221","55667863546","54165581491","54117868250","51900110978","51617871785","51407481661","48614987172"],
+  "products": {
+    "44551672286":{"sold":42,"rating":5,"monthly":26,"rank":1},
+    "51822431004":{"rank":80},
+    "25123606411":{"sold":5,"rating":5,"monthly":1,"rank":42},
+    "42971799209":{"sold":22,"rating":5,"monthly":1,"rank":26},
+    "26230130495":{"sold":54,"rating":4.9,"monthly":6,"rank":2},
+    "53951635719":{"sold":11,"rating":5,"monthly":2,"rank":4},
+    "48614987172":{"sold":1,"monthly":1,"rating":5,"rank":20},
+    "24173762647":{"sold":18,"rating":4.9,"monthly":1,"rank":48},
+    "55915564670":{"rank":59},"55911743665":{"rank":60},"51211739544":{"rank":83},"49914983355":{"rank":90},
+    "43621777870":{"monthly":3,"rating":5,"rank":3},"46100136765":{"monthly":2,"rank":5},"46015005222":{"monthly":2,"rating":5,"rank":6},
+    "25520395476":{"rank":10},"25205311545":{"rank":11},"25070786064":{"sold":2,"rating":5,"monthly":2,"rank":12},"25306289433":{"rank":41},
+    "24472792150":{"sold":2,"rating":5,"monthly":1,"rank":46},"25422397537":{"sold":29,"rating":4.9,"monthly":1,"rank":40},
+    "25122183485":{"sold":3,"rating":5,"monthly":1,"rank":43},"24620761494":{"sold":9,"rating":4.5,"monthly":1,"rank":44},"24572192641":{"sold":1,"rating":5,"monthly":1,"rank":45},"24171768351":{"rank":49},
+    "29828303689":{"monthly":2,"rating":5,"sold":17,"rank":7},"29556337853":{"rank":8},"28885735258":{"monthly":2,"rating":5,"rank":9},
+    "55854103221":{"monthly":1,"rating":5,"rank":13},"55667863546":{"monthly":1,"rating":5,"rank":14},"54165581491":{"monthly":1,"rating":5,"rank":15},
+    "54117868250":{"rank":16},"51900110978":{"monthly":1,"rating":5,"rank":17},"51617871785":{"rank":18},"51407481661":{"monthly":1,"rating":5,"rank":19},
+    "47619070971":{"monthly":1,"rating":5,"rank":22},"46867896671":{"monthly":1,"rating":5,"rank":23},
+    "56973813845":{"rank":56},"56073820480":{"rank":58},"55617867711":{"rank":61},"54823780318":{"rank":65},"54250136819":{"rank":67},"54117863237":{"rank":69},"52123676870":{"rank":79}
+  },
+  "rules": ["Missing fields are unknown, never zero.","A card labelled 賣場評價 is a shop rating and is never used as a product rating.","Monthly and lifetime sold counts are stored and labelled separately.","No aggregateRating schema is emitted without a verified review count."]
+}

@@ -1,0 +1,12 @@
+document.querySelectorAll('[data-carousel]').forEach(root=>{
+ const slides=[...root.querySelectorAll('[data-slide]')],dots=[...root.querySelectorAll('[data-slide-to]')],pause=root.querySelector('[data-carousel-pause]'),status=root.querySelector('[data-carousel-status]');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');let current=0,paused=motion.matches,timer,hover=false,focused=false,startX=null;
+ function syncTimer(){clearInterval(timer);if(!paused&&!motion.matches&&!hover&&!focused&&!document.hidden)timer=setInterval(()=>show(current+1),6000);}
+ function show(index,manual=false){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>{s.hidden=i!==current;s.querySelectorAll('a').forEach(a=>a.tabIndex=i===current?0:-1);});dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));status.setAttribute('aria-live',manual?'polite':'off');status.textContent=`${current+1} / ${slides.length}`;if(manual)syncTimer();}
+ function updatePause(){pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?pause.dataset.playLabel:pause.dataset.pauseLabel);pause.textContent=paused?'▶':'Ⅱ';syncTimer();}
+ root.querySelector('[data-carousel-prev]').addEventListener('click',()=>show(current-1,true));root.querySelector('[data-carousel-next]').addEventListener('click',()=>show(current+1,true));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i,true)));
+ pause.addEventListener('click',()=>{paused=!paused;updatePause();});root.addEventListener('mouseenter',()=>{hover=true;syncTimer();});root.addEventListener('mouseleave',()=>{hover=false;syncTimer();});root.addEventListener('focusin',()=>{focused=true;syncTimer();});root.addEventListener('focusout',()=>{setTimeout(()=>{focused=root.contains(document.activeElement);syncTimer();},0);});
+ root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1),true);}});
+ root.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')startX=e.clientX;});root.addEventListener('pointerup',e=>{if(startX!==null){const distance=e.clientX-startX;if(Math.abs(distance)>45)show(current+(distance<0?1:-1),true);startX=null;}});root.addEventListener('pointercancel',()=>startX=null);
+ document.addEventListener('visibilitychange',syncTimer);motion.addEventListener('change',()=>{paused=motion.matches;updatePause();});updatePause();
+});
