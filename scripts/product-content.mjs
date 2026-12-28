@@ -10,6 +10,13 @@ const expansion=(await fs.readFile('data/catalog-expansion.tsv','utf8')).trim().
  bulletsEn:['Listed product: '+en+'.','Check the selected variant, size and quantity against the listing photos.','Reference price is from the shop listing. Confirm current offers and availability on Shopee.'],
  useZh:'使用方式與注意事項請依商品包裝及賣場說明確認。',useEn:'Follow the product packaging and listing instructions.',sourceUrl:url,sourceLabel:'海莉蝦皮商品頁 / Hailey on Shopee'};
 });
+const descriptions=new Map((await fs.readFile('data/expansion-descriptions.tsv','utf8')).trim().split(/\r?\n/).map(line=>{const [id,...fields]=line.split('|');return [id,fields];}));
+for(const p of expansion){
+ const d=descriptions.get(p.id);if(!d||d.length!==4)throw Error('Missing description '+p.id);
+ p.notes=[d[0],p.name,d[2],p.en];
+ p.bulletsZh=[d[0],d[1]];p.bulletsEn=[d[2],d[3]];
+ p.useZh=d[1];p.useEn=d[3];
+}
 export const extras=[...JSON.parse(await fs.readFile('data/additional-products.json','utf8')),...expansion];
 const research=JSON.parse(await fs.readFile('data/product-research.json','utf8'));
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
