@@ -1,6 +1,16 @@
 import fs from 'node:fs/promises';
 export const sales=JSON.parse(await fs.readFile('data/shopee-metrics.json','utf8'));
-export const extras=JSON.parse(await fs.readFile('data/additional-products.json','utf8'));
+const expansion=(await fs.readFile('data/catalog-expansion.tsv','utf8')).trim().split(/\r?\n/).map(line=>{
+ const [id,im,price,category,name,en]=line.split('|');
+ const prefix=['47569387361','47673777229','47723828492','42535498024'].includes(id)?'tw-11134201-':'tw-11134207-';
+ const url='https://shopee.tw/product/72811805/'+id;
+ return {id,name,en,category,price:Number(price).toLocaleString('en-US'),brand:name.split(' ')[0],image:'https://down-tw.img.susercontent.com/file/'+prefix+im,url,
+ notes:[name+'，商品規格與選項請參考蝦皮賣場。','商品規格｜選購資訊',en+'. Check available options on Shopee.','Product details｜Available options'],
+ bulletsZh:['商品名稱與規格：'+name+'。','選購時請核對圖片、容量或款式，並確認所選規格的入數。','價格為賣場頁面擷取時的參考價格，優惠與庫存以蝦皮為準。'],
+ bulletsEn:['Listed product: '+en+'.','Check the selected variant, size and quantity against the listing photos.','Reference price is from the shop listing. Confirm current offers and availability on Shopee.'],
+ useZh:'使用方式與注意事項請依商品包裝及賣場說明確認。',useEn:'Follow the product packaging and listing instructions.',sourceUrl:url,sourceLabel:'海莉蝦皮商品頁 / Hailey on Shopee'};
+});
+export const extras=[...JSON.parse(await fs.readFile('data/additional-products.json','utf8')),...expansion];
 const research=JSON.parse(await fs.readFile('data/product-research.json','utf8'));
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function contentFor(p,notes,lang){
