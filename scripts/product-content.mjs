@@ -14,8 +14,9 @@ export function contentFor(p,notes,lang){
  return {bullets,sources:[{url:r[3]||p.url,label:r[4]||'海莉蝦皮 / Hailey on Shopee'}],scope:r[5]};
 }
 export function metricsHtml(p,lang,detail=false){const m=sales.products[p.id];if(!m)return '';const en=lang==='en';const pieces=[];
- if(Number.isFinite(m.monthly))pieces.push(`<span data-metric="monthly">${en?'Monthly sold':'月銷量'} <b>${m.monthly.toLocaleString('en-US')}</b></span>`);
- if(Number.isFinite(m.sold)&&(detail||!Number.isFinite(m.monthly)))pieces.push(`<span data-metric="sold">${en?'Sold':'已售出'} <b>${m.sold.toLocaleString('en-US')}</b></span>`);
+ if(Number.isFinite(m.sold)&&m.sold>0)pieces.push(`<span data-metric="sold">${en?'Total sold':'累計售出'} <b>${m.sold.toLocaleString('en-US')}</b></span>`);
+ if(Number.isFinite(m.monthly)&&m.monthly>0&&(detail||!(m.sold>0)))pieces.push(`<span data-metric="monthly">${en?'Monthly sold':'月銷量'} <b>${m.monthly.toLocaleString('en-US')}</b></span>`);
+ if((m.sold>0||m.monthly>0)&&m.rank<=20)pieces.unshift(`<span class="bestseller-badge">${en?'Bestseller pick':'熱銷推薦'}</span>`);
  if(Number.isFinite(m.rating))pieces.push(`<span data-metric="rating" aria-label="${en?'Shopee product rating':'蝦皮商品評分'} ${m.rating.toFixed(1)} / 5"><i aria-hidden="true">★</i> <b>${m.rating.toFixed(1)}</b></span>`);
  return pieces.length?`<div class="product-metrics${detail?' detailed-metrics':''}">${pieces.join('')}</div>`:'';
 }
