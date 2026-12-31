@@ -26,7 +26,7 @@ function teaser(lang){return `<section class="search-guides"><h2>${lang==='en'?'
 function feedbackHtml(id,lang){
  const record=feedback[id];if(!record)return '';
  const c=record[lang];
- return `<section class="customer-feedback" aria-label="${lang==='en'?'Customer feedback summary':'使用者回饋整理'}"><p class="eyebrow">${lang==='en'?'CUSTOMER FEEDBACK':'使用者回饋整理'}</p><h2>${esc(c.heading)}</h2><p>${esc(c.scope)}</p><ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="small">${esc(c.note)}</p><a href="${esc(record.url)}" target="_blank" rel="noopener noreferrer">${lang==='en'?'Read the customer comments on':'查看原始使用者留言：'} ${esc(record.label)} ↗</a></section>`;
+ return `<section class="customer-feedback" aria-label="${lang==='en'?'Customer feedback summary':'使用者回饋整理'}"><p class="eyebrow">${lang==='en'?'CUSTOMER FEEDBACK':'使用者回饋整理'}</p><h2>${esc(c.heading)}</h2>${c.scope?`<p class="small">${esc(c.scope)}</p>`:''}<ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a href="${esc(record.url)}" target="_blank" rel="noopener noreferrer">${lang==='en'?'Read the customer comments on':'心得來源：'} ${esc(record.label)} ↗</a></section>`;
 }
 function faqHtml(items,lang){
  if(!items?.length)return '';
