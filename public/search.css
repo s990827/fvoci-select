@@ -8,3 +8,7 @@
 .guide-faq{margin:2rem 0}.guide-faq details{padding:1rem 0;border-bottom:1px solid #ddd}
 .guide-faq summary{cursor:pointer;font-weight:600;line-height:1.7}.guide-faq details p{margin:.8rem 0;line-height:1.9}
 @media(max-width:600px){.customer-feedback{padding:1.1rem}.customer-feedback ul{padding-left:1.2rem}}
+
+.reading-toc{margin:26px 0;padding:18px 22px;border:1px solid #d8dfd0;border-radius:10px;background:#f0f3eb;line-height:1.8}
+.reading-toc strong{display:block;font-size:16px;margin-bottom:8px}.reading-toc ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-left:20px}.reading-toc li{font-size:14px;min-width:0}.reading-toc a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}h2[id^="reading-section-"]{scroll-margin-top:100px}
+@media(max-width:600px){.reading-toc{padding:16px}.reading-toc ul{display:block}.reading-toc li{margin:7px 0}}

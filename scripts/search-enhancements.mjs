@@ -100,6 +100,19 @@ export function enhanceHtml(html,path,products,origin,categories){
  }
  html=html.replace('</head>',`<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script></head>`);
  html=html.replace(/<img\b[^>]*\bsrc="\/images\/(\d+)\.jpg"[^>]*>/g,(tag,id)=>tag.replace(`src="/images/${id}.jpg"`,`src="/images/${id}.webp" srcset="/images/${id}-320.webp ${imageInfo[id].thumbWidth}w, /images/${id}.webp ${imageInfo[id].width}w" sizes="${tag.includes('width="700"')?'(max-width: 900px) 90vw, 560px':'(max-width: 600px) 90vw, (max-width: 1000px) 44vw, 320px'}"`).replace('<img ','<img decoding="async" '));
+ if(product || /^\/guides\/(hair|bath|home)\/$/.test(local)){
+  let index=0;const entries=[];
+  html=html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g,(tag,attrs,label)=>{
+   if(label.includes('同類商品')||label.includes('Compare similar')||label.includes('先看香氣')||label.includes('Choose by'))return tag;
+   const id=attrs.match(/\bid="([^"]+)"/)?.[1]||`reading-section-${++index}`;
+   entries.push({id,label:label.replace(/<[^>]+>/g,'')});
+   return `<h2${attrs.includes('id="')?attrs:attrs+` id="${id}"`}>${label}</h2>`;
+  });
+  if(entries.length>2){
+   const toc=`<nav class="reading-toc" aria-label="${lang==='en'?'On this page':'本頁內容'}"><strong>${lang==='en'?'On this page':'快速閱讀'}</strong><ul>${entries.map(e=>`<li><a href="#${esc(e.id)}">${e.label}</a></li>`).join('')}</ul></nav>`;
+   html=product?html.replace('<section id="product-story"',toc+'<section id="product-story"'):html.replace('<h2',toc+'<h2');
+  }
+ }
  return html;
 }
 
