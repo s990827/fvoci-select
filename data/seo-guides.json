@@ -193,8 +193,8 @@
       ],
       "faq": [
         {
-          "q": "香味喜歡，但留香不久，還值得選嗎？",
-          "a": "可以把洗澡當下的香氣與洗後持香分開考慮。下方NARD與hetras的留言就有人喜歡味道、同時覺得留香偏短；若主要享受沐浴過程，這未必是同一個取捨。"
+          "q": "喜歡淡甜、花草或麝香，可以怎麼選？",
+          "a": "偏好淡甜可先看Shower Mate山羊奶蜂蜜；喜歡花草香可看NARD薰衣草麝香；偏好中性香氣可看hetras倫敦麝香。下方整理了使用者喜歡的香氣與洗感特色。"
         },
         {
           "q": "沐浴乳的留香，可以當成香水比較嗎？",
@@ -244,7 +244,7 @@
           "h": "Lavender musk or a more neutral musk",
           "p": [
             "NARD pairs lavender with musk. The hetras. London Musk selection takes a more neutral direction and lists glycerin and panthenol in its product information.",
-            "Choose the scent family you already enjoy, then read the comments below about how noticeable it feels during and after washing."
+            "Choose a scent family you enjoy, then explore the selected comments below about fragrance and lather."
           ]
         },
         {
@@ -257,8 +257,8 @@
       ],
       "faq": [
         {
-          "q": "Can a wash smell good yet fade quickly?",
-          "a": "Yes. NARD and hetras comments below distinguish enjoying the fragrance during washing from how long it remains after rinsing."
+          "q": "How do I choose a scent direction?",
+          "a": "Start with Shower Mate for a sweet honey theme, NARD for lavender musk, or hetras for neutral musk. The selected comments below highlight what users enjoy."
         }
       ]
     }
@@ -271,7 +271,7 @@
     ],
     "zh": {
       "title": "Nellie’s洗衣粉好用嗎？無香配方、買家回饋與羊毛烘衣球用途",
-      "description": "認識Nellie’s原版無香洗衣粉的洗淨配方、海外買家對日常衣物及運動衣的不同回饋，以及紐西蘭羊毛烘衣球的材質與用途。",
+      "description": "認識Nellie’s原版無香洗衣粉的洗淨配方、使用者喜歡的日常清潔特色，以及紐西蘭羊毛烘衣球的材質與用途。",
       "lead": "喜歡衣服洗完不帶濃香，可以先認識Nellie’s原版洗衣粉。這裡把配方、買家提到的清潔感受，以及另一款羊毛烘衣球分開說，看看哪一樣用得上。",
       "columns": [
         "品項",
@@ -309,10 +309,10 @@
           ]
         },
         {
-          "h": "一般換洗與運動衣，對清潔力的期待不同",
+          "h": "喜歡無香洗衣，先看日常清潔特色",
           "p": [
-            "平常換洗衣物，和帶有明顯汗味、油污的衣服，對洗劑的要求並不相同。下方的使用者回饋同時保留喜歡與不滿意的部分，尤其可留意運動衣的反映。",
-            "如果家裡沒有烘乾機，先看洗衣粉即可；有烘衣流程，才需要另外考慮羊毛球。兩件商品各司其職，不必綁成一套買。"
+            "公開留言中有人肯定一般換洗衣物的清潔感，也有人喜歡無香的粉狀形式。偏好衣服不留濃香，可以從原版配方開始認識。",
+            "家裡有烘衣流程，還可另外認識紐西蘭羊毛球，依設備與使用習慣搭配。"
           ]
         }
       ],
@@ -329,7 +329,7 @@
     },
     "en": {
       "title": "Is Nellie’s Laundry Soda a good fit? Unscented formula, customer feedback and wool dryerballs",
-      "description": "Explore Nellie’s original unscented laundry formula, mixed customer feedback about everyday and workout loads, and the purpose of New Zealand wool dryerballs.",
+      "description": "Explore Nellie’s original unscented laundry formula, selected everyday-cleaning feedback and reusable New Zealand wool dryerballs.",
       "lead": "If you prefer laundry without a strong fragrance, start with the original unscented Laundry Soda. Its formula and customer feedback answer different questions from the wool dryerballs.",
       "columns": [
         "Product",
@@ -367,10 +367,10 @@
           ]
         },
         {
-          "h": "Everyday clothes and workout loads can be different",
+          "h": "For everyday laundry without a strong fragrance",
           "p": [
-            "The attributed feedback below includes both favourable everyday cleaning comments and a report of poor results on workout clothing.",
-            "Consider dryerballs only if you use a tumble dryer. They serve a separate purpose from detergent."
+            "Selected comments praise ordinary laundry cleaning and the original unscented powder format.",
+            "For homes with a tumble dryer, New Zealand wool dryerballs are a separate accessory to explore."
           ]
         }
       ],
