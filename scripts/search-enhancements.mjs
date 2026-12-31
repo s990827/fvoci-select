@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import {contentFor} from './product-content.mjs';
+import {brandDirectory,productBrandLink} from './brand-navigation.mjs';
 
 const guides=JSON.parse(await fs.readFile('data/seo-guides.json','utf8'));
 const notes=JSON.parse(await fs.readFile('data/product-notes.json','utf8'));
@@ -18,10 +19,10 @@ const categoryCopy={
  home:{zh:['洗衣清潔、羊毛烘衣球與居家用品','Nellie’s洗衣粉用在洗衣階段，羊毛球則搭配烘乾機；餐具與收納用品另看材質和尺寸。先從家裡的設備與擺放位置挑，用品比較容易派上用場。'],en:['Laundry care and practical home finds','Compare laundry detergent with dryer accessories, then explore tableware and storage by material and format.']},
  pet:{zh:['貓咪餐包、高湯與寵物用品','找貓咪餐包與高湯時，先看商品類型、口味和包裝。不同系列的用途分開介紹，可依平常餵食習慣繼續認識。'],en:['Cat food pouches, broths and pet essentials','Compare the product type, flavour and format to fit your existing feeding routine.']},
  style:{zh:['日常服飾、配件與隨身小物','從真絲內搭、棉質上衣到晴雨傘和包款，依材質、尺寸與使用場合找選品。二手品和日常配件分開標示，方便確認想看的款式。'],en:['Everyday clothing and accessories','Explore silk layers, cotton clothing, umbrellas and bags by material, format and occasion.']},
- food:{zh:['咖啡豆、茶飲與蜂蜜選品','喜歡深焙咖啡、分包茶飲或早餐加一匙蜂蜜，可以從風味和沖泡方式開始逛。咖啡豆與即沖飲品的準備方式不同，商品頁各自介紹。'],en:['Coffee beans, tea and honey','Browse by flavour and preparation, from dark-roast beans to individually packed drinks and breakfast honey.']}
+ food:{zh:['咖啡、熱可可、茶飲與蜂蜜選品','喜歡深焙咖啡、分包茶飲或早餐加一匙蜂蜜，可以從風味和沖泡方式開始逛。咖啡豆與即沖飲品的準備方式不同，商品頁各自介紹。'],en:['Coffee, hot cocoa, tea and honey','Browse by flavour and preparation, from dark-roast beans to individually packed drinks and breakfast honey.']}
 };
 
-function teaser(lang){return `<section class="search-guides"><h2>${lang==='en'?'Choose by ingredients, scent and routine':'先看香氣、成分與使用差異'}</h2><div class="search-guide-grid">${guides.map(g=>`<a href="${guideLink(g.key,lang)}"><h3>${esc(g[lang].title)}</h3><p>${esc(g[lang].lead)}</p></a>`).join('')}</div></section>`;}
+function teaser(lang){return `<section id="guides" class="search-guides"><h2>${lang==='en'?'Choose by ingredients, scent and routine':'先看香氣、成分與使用差異'}</h2><div class="search-guide-grid">${guides.map(g=>`<a href="${guideLink(g.key,lang)}"><h3>${esc(g[lang].title)}</h3><p>${esc(g[lang].lead)}</p></a>`).join('')}</div></section>`;}
 
 function feedbackHtml(id,lang){
  const record=feedback[id];if(!record)return '';
@@ -53,9 +54,9 @@ export function enhanceHtml(html,path,products,origin,categories){
  const product=products.find(p=>local===`/products/${p.id}/`);
  const cat=local.match(/^\/collections\/([^/]+)\/$/)?.[1];
  if(local==='/'){
-  html=html.replace('<section id="products"',`<nav class="browse-categories" aria-label="${lang==='en'?'Product categories':'商品分類'}">${Object.entries(categories).map(([k,v])=>`<a href="${prefix}/collections/${k}/">${esc(v[lang==='en'?1:0])}</a>`).join('')}</nav>${teaser(lang)}<section id="products"`);
+  html=html.replace('<section id="products"',`<nav class="browse-categories" aria-label="${lang==='en'?'Product categories':'商品分類'}"><a href="${prefix}/catalog/#brands">${lang==='en'?'Shop by brand':'按品牌找商品'}</a>${Object.entries(categories).map(([k,v])=>`<a href="${prefix}/collections/${k}/">${esc(v[lang==='en'?1:0])}</a>`).join('')}</nav>${teaser(lang)}<section id="products"`);
  }
- if(local==='/catalog/')html=html.replace('<form class="filter"',`<nav class="browse-categories" aria-label="${lang==='en'?'Product categories':'商品分類'}">${Object.entries(categories).map(([k,v])=>`<a href="${prefix}/collections/${k}/">${esc(v[lang==='en'?1:0])}</a>`).join('')}</nav><form class="filter"`);
+ if(local==='/catalog/')html=html.replace('<form class="filter"',`<nav class="browse-categories" aria-label="${lang==='en'?'Product categories':'商品分類'}"><a href="${prefix}/catalog/#brands">${lang==='en'?'Shop by brand':'按品牌找商品'}</a>${Object.entries(categories).map(([k,v])=>`<a href="${prefix}/collections/${k}/">${esc(v[lang==='en'?1:0])}</a>`).join('')}</nav><form class="filter"`);
  if(cat&&categoryCopy[cat]){
   const [title,desc]=categoryCopy[cat][lang];
   const related=guides.find(g=>g.key===cat);
@@ -63,7 +64,9 @@ export function enhanceHtml(html,path,products,origin,categories){
   html=html.replace(/(<h1>[\s\S]*?<\/h1>)/,`$1${section}`);
  }
  html=html.replace(/<a href="(?:\/en)?\/catalog\/">(?:品牌與商品|Brands &amp; products|Brands & products)<\/a>/,`<a href="${prefix}/guides/">${lang==='en'?'Shopping guides':'選購指南'}</a>`);
+ if(local==='/catalog/')html=html.replace('<form class="filter"',brandDirectory(products,lang)+'<form class="filter"');
  if(product){
+  html=html.replace('<article><div class="product-detail">','<article>'+productBrandLink(product,products,lang)+'<div class="product-detail">');
   html=html.replace('</article>',feedbackHtml(product.id,lang)+'</article>');
   const g=guides.find(g=>g.key===product.category);
   if(g)html=html.replace('</article><section id="related"',`</article><aside class="product-guide-link"><span>${lang==='en'?'Compare before you choose':'想比較同類商品？'}</span><a href="${guideLink(g.key,lang)}">${esc(g[lang].title)} →</a></aside><section id="related"`);

@@ -7,6 +7,7 @@ export function improveSeo(html,path,products,origin,categories){
  const en=path.startsWith('/en/'), prefix=en?'/en':'', local=path.replace(/^\/en(?=\/)/,'');
  const p=products.find(x=>local===`/products/${x.id}/`);
  const label=en?'Hailey Select':'海莉代購';
+ const searchLabels={hair:['洗髮精、潤髮乳與髮膜','Shampoo, conditioner and hair masks'],bath:['沐浴乳、身體乳與護手保養','Body wash, body lotion and hand care'],skin:['化妝水、精華與面膜','Toners, serums and face masks'],home:['洗衣清潔、居家收納與生活用品','Laundry, storage and home essentials'],food:['咖啡、熱可可與茶飲','Coffee, hot chocolate and tea']};
  let title,description;
  if(p){
   const name=en?p.en:p.name, cat=categories[p.category][en?1:0];
@@ -18,7 +19,7 @@ export function improveSeo(html,path,products,origin,categories){
   html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(crumb).replaceAll('<','\\u003c')}</script></head>`);
  }else if(local.startsWith('/collections/')){
   const key=local.split('/')[2], cat=categories[key];
-  if(cat){title=`${cat[en?1:0]}｜${label}`;description=cat[en?3:2]+(en?' Browse product details and shop on Shopee.':' 瀏覽原料、香氣與使用特色，前往蝦皮下單。');}
+  if(cat){title=`${searchLabels[key]?.[en?1:0]||cat[en?1:0]}｜${label}`;description=cat[en?3:2]+(en?' Browse product details and shop on Shopee.':' 瀏覽原料、香氣與使用特色，前往蝦皮下單。');}
  }else if(local==='/'){title=en?'International beauty, hair & home finds | Hailey Select':'海莉代購｜海外洗沐、護髮與生活選品';}
  if(title)html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`);
  if(description)html=html.replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(description.slice(0,175))}">`);
