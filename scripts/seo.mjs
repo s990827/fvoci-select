@@ -1,4 +1,5 @@
 import {contentFor} from './product-content.mjs';
+import {enhanceHtml} from './search-enhancements.mjs';
 import fs from 'node:fs/promises';
 const notes=JSON.parse(await fs.readFile('data/product-notes.json','utf8'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,5 +22,5 @@ export function improveSeo(html,path,products,origin,categories){
  }else if(local==='/'){title=en?'International beauty, hair & home finds | Hailey Select':'海莉代購｜海外洗沐、護髮與生活選品';}
  if(title)html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`);
  if(description)html=html.replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(description.slice(0,175))}">`);
- return html;
+ return enhanceHtml(html,path,products,origin,categories);
 }

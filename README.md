@@ -41,3 +41,13 @@ npm run preview
 7. 背景介面驗證：預覽啟動後執行 `node scripts/visual-check.mjs`，需能存取既有工作區的 Playwright。檢查三種寬度、搜尋、篩選、排序、圖片及卡片重疊，截圖保存在不入庫的 `work-preview/`。
 8. `node scripts/check-commerce.mjs` 檢查熱銷前20名完整與順序、40個中英文商品頁、缺漏指標隱藏、輪播箭頭／圓點／鍵盤／自動播放／暫停及減少動態效果。
 9. 首頁輪播每6秒切換，可手動切換或暫停。游標停留、鍵盤焦點進入、頁面隱藏時暫停，尊重系統減少動態效果設定。
+
+## 2026-12-31 搜尋優化
+
+- 去除重複商品後實際95項，分類、產品卡與Sitemap以相同清單產生。
+- `data/seo-guides.json`維護洗髮、沐浴、洗衣三篇中英文比較指南；`scripts/search-enhancements.mjs`提供指南入口、分類文字與結構資料。
+- `scripts/optimize-images.py`需要Pillow，建置會產生WebP與320px小圖；原JPG保留作大圖。圖片圖解也使用壓縮後素材。
+- 正式網址為`https://hailey-select.pages.dev`，部署到`hailey-select`專案；不是同資料夾舊名的`fvoci-select`專案。
+- Sitemap index指向`sitemap-products.xml`與`sitemap-pages.xml`，所有網址均去重，並保留中英對應及商品圖片。
+- 本次內容修改日固定為2026-12-31；日後只有實際更新內容才修改日期。
+- `deployment/legacy-domain`僅供舊`fvoci-select`專案使用，將舊站網址301導向新站對應路徑。正式商品站仍部署`dist`到`hailey-select`。
