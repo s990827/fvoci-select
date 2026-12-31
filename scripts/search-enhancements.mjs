@@ -3,6 +3,7 @@ import {contentFor} from './product-content.mjs';
 
 const guides=JSON.parse(await fs.readFile('data/seo-guides.json','utf8'));
 const notes=JSON.parse(await fs.readFile('data/product-notes.json','utf8'));
+const feedback=JSON.parse(await fs.readFile('data/user-feedback.json','utf8'));
 const updated='2026-12-31';
 let imageInfo={};
 export async function loadOptimizedImages(){imageInfo=JSON.parse(await fs.readFile('public/images/optimized-manifest.json','utf8'));}
@@ -11,7 +12,7 @@ const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 const route=(lang,p)=>(lang==='en'?'/en':'')+p;
 const guideLink=(key,lang)=>route(lang,`/guides/${key}/`);
 const categoryCopy={
- hair:{zh:['洗髮精、潤髮乳與髮膜選品','從simplyO生物素、Nature Republic黑豆到DR. BANGGIWON，先認識洗髮系列的成分與容量。洗髮精用於清潔，潤髮乳和髮膜則接續照顧髮絲，可以依自己的洗護習慣搭配。'],en:['Shampoos, conditioners and hair masks','Explore simplyO, Nature Republic Black Bean and DR. BANGGIWON. Compare the exact formula, bottle size and place in your routine.']},
+ hair:{zh:['洗髮精、潤髮乳與髮膜選品','從simplyO生物素、Nature Republic黑豆到DR. BANGGIWON，先認識洗髮系列的成分與洗護特色。洗髮精用於清潔，潤髮乳和髮膜則接續照顧髮絲，可以依自己的洗護習慣搭配。'],en:['Shampoos, conditioners and hair masks','Explore simplyO, Nature Republic Black Bean and DR. BANGGIWON. Compare the exact formula, scent and place in your routine.']},
  bath:{zh:['香氛沐浴乳、身體乳與香皂選品','山羊奶蜂蜜的淡甜、薰衣草麝香與倫敦麝香，各有不同的香氣方向。這裡分開介紹清潔用沐浴乳、香皂，以及洗後使用的身體乳，挑喜歡的香味也挑對用途。'],en:['Body washes, lotions and scented soaps','Browse honey, lavender-musk and London Musk scent directions. Compare rinse-off washes with leave-on body care.']},
  skin:{zh:['化妝水、精華與保濕面膜選品','從KIRO COS化妝水到Torriden面膜，依清潔、保濕與日常保養步驟找商品。成分、劑型和容量一併列在商品頁，方便接續手邊的保養程序。'],en:['Toners, serums and moisturising face masks','Browse by skincare step and compare ingredients, format and size before adding to your routine.']},
  home:{zh:['洗衣清潔、羊毛烘衣球與居家用品','Nellie’s洗衣粉用在洗衣階段，羊毛球則搭配烘乾機；餐具與收納用品另看材質和尺寸。先從家裡的設備與擺放位置挑，用品比較容易派上用場。'],en:['Laundry care and practical home finds','Compare laundry detergent with dryer accessories, then explore tableware and storage by material and format.']},
@@ -22,13 +23,24 @@ const categoryCopy={
 
 function teaser(lang){return `<section class="search-guides"><h2>${lang==='en'?'Choose by ingredients, scent and routine':'先看香氣、成分與使用差異'}</h2><div class="search-guide-grid">${guides.map(g=>`<a href="${guideLink(g.key,lang)}"><h3>${esc(g[lang].title)}</h3><p>${esc(g[lang].lead)}</p></a>`).join('')}</div></section>`;}
 
+function feedbackHtml(id,lang){
+ const record=feedback[id];if(!record)return '';
+ const c=record[lang];
+ return `<section class="customer-feedback" aria-label="${lang==='en'?'Customer feedback summary':'使用者回饋整理'}"><p class="eyebrow">${lang==='en'?'CUSTOMER FEEDBACK':'使用者回饋整理'}</p><h2>${esc(c.heading)}</h2><p>${esc(c.scope)}</p><ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="small">${esc(c.note)}</p><a href="${esc(record.url)}" target="_blank" rel="noopener noreferrer">${lang==='en'?'Read the customer comments on':'查看原始使用者留言：'} ${esc(record.label)} ↗</a></section>`;
+}
+function faqHtml(items,lang){
+ if(!items?.length)return '';
+ return `<section class="guide-faq"><h2>${lang==='en'?'Questions before you choose':'選購前常見問題'}</h2>${items.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>`;
+}
+
 export function renderGuide(key,lang,products,card){
  const g=guides.find(g=>g.key===key);if(!g)return null;
  const c=g[lang],picked=g.ids.map(id=>products.find(p=>p.id===id));
  if(picked.some(p=>!p))throw Error('Guide product missing: '+key);
  const sources=[...new Map(picked.flatMap(p=>contentFor(p,p.notes||notes[p.noteIndex],lang).sources).map(s=>[s.url,s])).values()];
  const body=`<div class="wrap"><article class="search-article"><nav class="crumbs" aria-label="${lang==='en'?'Breadcrumb':'麵包屑'}"><a href="${route(lang,'/')}">${lang==='en'?'Home':'首頁'}</a> / <a href="${route(lang,'/guides/')}">${lang==='en'?'Shopping guides':'選購指南'}</a></nav><span class="eyebrow">INGREDIENTS / SCENTS / EVERYDAY USE</span><h1>${esc(c.title)}</h1><p class="lead">${esc(c.lead)}</p><p class="small">${lang==='en'?'Hailey Select editorial team · Updated 31 Dec 2026':'海莉代購編輯整理 · 更新：2026年12月31日'}</p><figure class="guide-hero"><img src="/images/${g.ids[0]}.jpg" alt="${esc(lang==='en'?picked[0].en:picked[0].name)}" width="700" height="700" fetchpriority="high"></figure><h2>${lang==='en'?'The differences at a glance':'先看差異，再往下挑'}</h2><div class="comparison-scroll" tabindex="0" role="region" aria-label="${lang==='en'?'Product comparison':'商品比較表'}"><table><thead><tr>${c.columns.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.rows.map((r,i)=>`<tr><th scope="row"><a href="${route(lang,`/products/${g.ids[i]}/`)}">${esc(r[0])}</a></th>${r.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${c.sections.map(s=>`<section><h2>${esc(s.h)}</h2>${s.p.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}<section class="source-details"><h2>${lang==='en'?'Product references':'商品資料來源'}</h2><ul>${sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join('')}</ul></section></article><section class="section"><h2>${lang==='en'?'Explore these products':'查看文中商品'}</h2><div class="grid">${picked.map(p=>card(p,lang)).join('')}</div></section>${teaser(lang)}</div>`;
- return {...c,body,schema:{'@context':'https://schema.org','@type':'Article',headline:c.title,description:c.description,image:[`/images/${g.ids[0]}.jpg`],datePublished:updated,dateModified:updated,author:{'@type':'Organization',name:'Hailey Select 海莉代購'}}};
+ const enrichedBody=body.replace('<section class="source-details">',g.ids.map(id=>feedbackHtml(id,lang)).join('')+faqHtml(c.faq,lang)+'<section class="source-details">');
+ return {...c,body:enrichedBody,schema:{'@context':'https://schema.org','@type':'Article',headline:c.title,description:c.description,image:[`/images/${g.ids[0]}.jpg`],datePublished:updated,dateModified:updated,author:{'@type':'Organization',name:'Hailey Select 海莉代購'}}};
 }
 
 export function renderGuideIndex(lang){
@@ -52,6 +64,7 @@ export function enhanceHtml(html,path,products,origin,categories){
  }
  html=html.replace(/<a href="(?:\/en)?\/catalog\/">(?:品牌與商品|Brands &amp; products|Brands & products)<\/a>/,`<a href="${prefix}/guides/">${lang==='en'?'Shopping guides':'選購指南'}</a>`);
  if(product){
+  html=html.replace('</article>',feedbackHtml(product.id,lang)+'</article>');
   const g=guides.find(g=>g.key===product.category);
   if(g)html=html.replace('</article><section id="related"',`</article><aside class="product-guide-link"><span>${lang==='en'?'Compare before you choose':'想比較同類商品？'}</span><a href="${guideLink(g.key,lang)}">${esc(g[lang].title)} →</a></aside><section id="related"`);
  }

@@ -1,82 +1,384 @@
 [
   {
-    "key":"hair","ids":["26230130495","53951635719","29828303689"],
-    "zh":{
-      "title":"simplyO、Nature Republic黑豆、DR. BANGGIWON洗髮精怎麼選？成分與容量比較",
-      "description":"比較simplyO生物素1000ml、Nature Republic黑豆520ml與DR. BANGGIWON 1000ml洗髮精的配方重點、容量與洗護搭配，直接查看對應商品。",
-      "lead":"同樣是韓國洗髮精，有的以生物素為主題，有的加入黑豆系列成分，容量也不同。先看清楚配方與洗護習慣，比只看瓶身上的養髮字樣更容易選。",
-      "columns":["洗髮精","成分或系列特色","容量","適合先比較的需求"],
-      "rows":[["simplyO 生物素","生物素系列，資料列有水楊酸與泛醇","1000ml","想把頭皮清潔放進固定洗髮程序"],["Nature Republic 黑豆","黑豆系列，含菸鹼醯胺、泛醇等","520ml","想認識黑豆系列的配方搭配"],["DR. BANGGIWON","Lab系列日常頭皮與髮絲清潔","1000ml","已習慣Lab款、偏好大瓶日常備品"]],
-      "sections":[
-        {"h":"想看配方，從simplyO和黑豆系列開始","p":["simplyO生物素系列的品牌資料列有水楊酸與泛醇；Nature Republic黑豆系列則另以菸鹼醯胺等成分搭配。挑選時可以先對照手上習慣使用的洗髮精，再看哪些成分是自己想了解的。","品牌名稱、系列和實際瓶身要一起核對。這裡介紹的Nature Republic是520ml黑豆款，並非把同品牌每款洗髮品都視為相同配方。"]},
-        {"h":"1000ml與520ml，差在擺放和使用節奏","p":["simplyO和DR. BANGGIWON這裡選的是1000ml，Nature Republic則為520ml。浴室空間、同住者是否共用，都會影響大瓶裝是否順手。","第一次接觸一個系列，重點仍是確認實際款式。已經固定用Lab系列的人，則可直接從DR. BANGGIWON的對應商品頁看規格。"]},
-        {"h":"洗髮精管清潔，髮膜與潤髮乳接在後面","p":["頭皮與髮絲先以洗髮精清潔，再視髮尾狀況安排潤髮乳或髮膜。挑選護髮品時，另看沖洗方式與使用位置，不需要把所有步驟都換成同一品牌。","生物素、黑豆或養髮是產品配方與定位資訊，不能據此保證生髮。這篇比較商品資料與用途，沒有假稱做過洗感或生髮測試。"]}
+    "key": "hair",
+    "ids": [
+      "26230130495",
+      "53951635719",
+      "29828303689"
+    ],
+    "zh": {
+      "title": "simplyO、Nature Republic黑豆、DR. BANGGIWON洗髮精怎麼選？成分與洗護特色",
+      "description": "認識simplyO生物素、Nature Republic黑豆與DR. BANGGIWON Lab洗髮精的成分、清潔定位及洗護搭配，從頭皮需求與髮尾狀況挑選。",
+      "lead": "洗完希望頭皮清爽，還是更在意髮尾別打結？挑洗髮精，可以把清潔配方與後續護髮分開看。這裡從生物素、黑豆系列與Lab系列的產品資料，整理三款韓國洗髮精的不同切入點。",
+      "columns": [
+        "洗髮精",
+        "配方特色",
+        "選購重點",
+        "適合先了解的人"
+      ],
+      "rows": [
+        [
+          "simplyO 生物素",
+          "生物素系列，搭配水楊酸、泛醇",
+          "辨認Biotin款與Green Breeze香型",
+          "想了解頭皮清潔成分的人"
+        ],
+        [
+          "Nature Republic 黑豆",
+          "黑豆系列，搭配菸鹼醯胺與泛醇",
+          "黑豆主題搭配日常洗護成分",
+          "對黑豆系列有興趣的人"
+        ],
+        [
+          "DR. BANGGIWON Lab",
+          "Lab系列頭皮與髮絲清潔",
+          "確認是Lab款，避免混入其他系列資料",
+          "已有使用Lab系列習慣的人"
+        ]
+      ],
+      "sections": [
+        {
+          "h": "生物素和黑豆之外，再看看完整配方",
+          "p": [
+            "simplyO Biotin系列資料列有水楊酸與泛醇；Nature Republic黑豆系列則另搭配菸鹼醯胺。比起只看瓶身上最醒目的原料，這些清潔與保養成分更值得一起認識。",
+            "生物素或黑豆是配方主題，無法單靠成分名稱推算洗後蓬鬆度，也不能據此保證生髮。選擇時，可先拿自己用得習慣的洗髮精作對照。"
+          ]
+        },
+        {
+          "h": "洗得清爽，和髮尾滑順，是兩件可以分開處理的事",
+          "p": [
+            "頭皮容易出油、髮尾卻偏乾的人，不必要求一瓶洗髮精包辦所有感受。清潔時先照顧頭皮，髮尾的梳理與滑順，則可交給後續潤髮乳或髮膜。",
+            "三款並沒有在相同水質、髮況下的本站洗感測試，因此不硬排誰洗得最乾淨。DR. BANGGIWON也有不同系列，這裡介紹Lab款，清涼款或其他版本的心得不能直接套用。"
+          ]
+        },
+        {
+          "h": "香型與洗後習慣，也會影響願不願意天天用",
+          "p": [
+            "simplyO這款對應Green Breeze香型；若對洗髮精香味很挑，先辨認香型，比只認品牌更有幫助。黑豆系列與Lab系列同樣要以對應款式的資料來看。",
+            "洗後若常需要費力梳開髮尾，可以調整潤髮品使用位置與搭配。把洗髮與護髮各自的任務想清楚，會比一直換成分名稱更容易找到合用的組合。"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "黑豆或生物素洗髮精，可以取代護髮乳嗎？",
+          "a": "兩者仍是清潔用品。需要髮尾滑順與梳理感時，可另外搭配潤髮乳或髮膜，依產品說明使用。"
+        },
+        {
+          "q": "同品牌其他系列的使用心得，也適用嗎？",
+          "a": "未必。系列、香型與配方不同，清潔感和香味也可能不同；先核對完整品名，再參考使用者回饋。"
+        }
       ]
     },
-    "en":{
-      "title":"simplyO, Nature Republic Black Bean or DR. BANGGIWON? A shampoo comparison",
-      "description":"Compare the ingredients, formats and sizes of simplyO Biotin 1000ml, Nature Republic Black Bean 520ml and DR. BANGGIWON Lab 1000ml shampoos.",
-      "lead":"Start with the exact shampoo range, then consider its ingredients and bottle size. These three Korean shampoos offer different starting points for an everyday cleansing routine.",
-      "columns":["Shampoo","Range or ingredient focus","Size","Start here if"],
-      "rows":[["simplyO Biotin","Biotin range; salicylic acid and panthenol appear in brand information","1000ml","You want to compare scalp-cleansing ingredients"],["Nature Republic Black Bean","Black Bean range with niacinamide and panthenol","520ml","You are interested in this particular formula"],["DR. BANGGIWON Lab","Daily scalp and hair cleansing","1000ml","You already use the Lab range"]],
-      "sections":[
-        {"h":"Compare the exact formulas","p":["The simplyO Biotin range lists salicylic acid and panthenol in its product information. Nature Republic's Black Bean range also features niacinamide. Use these details to compare with the shampoo you already know.","This selection refers to the 520ml Black Bean bottle. Other products from the same brand are not automatically the same formula."]},
-        {"h":"Choose a bottle that fits your bathroom","p":["The simplyO and DR. BANGGIWON selections are 1000ml bottles; Nature Republic is 520ml. Consider shelf space and whether the bottle will be shared.","If you already use DR. BANGGIWON Lab, check the linked listing for that range rather than assuming all cooling, dandruff and Lab variants are interchangeable."]},
-        {"h":"Keep cleansing and conditioning separate","p":["Shampoo is the cleansing step. Conditioner and hair masks serve a different purpose and can be chosen according to the needs of your hair lengths.","Biotin and Black Bean describe product ingredients or positioning. This guide does not claim clinical hair-regrowth results or first-hand testing."]}
+    "en": {
+      "title": "simplyO, Nature Republic Black Bean or DR. BANGGIWON? Ingredients and hair-care routines",
+      "description": "Compare simplyO Biotin, Nature Republic Black Bean and DR. BANGGIWON Lab by their formula focus and place in a cleansing and conditioning routine.",
+      "lead": "A fresh-feeling scalp and easy-to-comb ends can need different steps. Start with the exact shampoo formula, then choose conditioning for your hair lengths.",
+      "columns": [
+        "Shampoo",
+        "Formula focus",
+        "What to check",
+        "Worth exploring if"
+      ],
+      "rows": [
+        [
+          "simplyO Biotin",
+          "Biotin range with salicylic acid and panthenol",
+          "Biotin version and Green Breeze scent",
+          "You want to compare scalp-cleansing ingredients"
+        ],
+        [
+          "Nature Republic Black Bean",
+          "Black Bean range with niacinamide and panthenol",
+          "The exact Black Bean formula",
+          "You are interested in this range"
+        ],
+        [
+          "DR. BANGGIWON Lab",
+          "Scalp and hair cleansing in the Lab range",
+          "Lab rather than a different range",
+          "You already use Lab shampoo"
+        ]
+      ],
+      "sections": [
+        {
+          "h": "Look beyond the headline ingredient",
+          "p": [
+            "simplyO Biotin information lists salicylic acid and panthenol. Nature Republic Black Bean also includes niacinamide in its range information. Compare the broader formula with a shampoo you already know.",
+            "Biotin or black bean does not, by itself, establish cleansing strength or hair-regrowth results."
+          ]
+        },
+        {
+          "h": "Separate scalp cleansing from conditioning the ends",
+          "p": [
+            "If your scalp gets oily while your ends feel dry, shampoo and conditioner can do different jobs. Choose cleansing for the scalp and conditioning for the lengths.",
+            "These products have not undergone a matched in-house wash test. Reviews of other DR. BANGGIWON ranges should not be treated as reviews of Lab."
+          ]
+        },
+        {
+          "h": "Choose the exact scent and routine",
+          "p": [
+            "The simplyO selection is Green Breeze. Check the scent and range before relying on a review of a similarly named bottle.",
+            "If combing the ends is your main concern, review your conditioner or mask as well as your shampoo."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can these shampoos replace conditioner?",
+          "a": "They are cleansing products. Conditioner or a hair mask can be a separate step for the lengths, following the product directions."
+        }
       ]
     }
   },
   {
-    "key":"bath","ids":["44551672286","51822431004","49914983355"],
-    "zh":{
-      "title":"香氛沐浴乳怎麼選？Shower Mate蜂蜜、NARD薰衣草麝香與hetras比較",
-      "description":"從淡甜蜂蜜、薰衣草麝香到中性倫敦麝香，比較Shower Mate 800ml、NARD 500ml與hetras 1013ml沐浴乳的香味及配方特色。",
-      "lead":"想替浴室換一瓶喜歡的香氣，可以先從三個方向挑：山羊奶蜂蜜的淡甜、薰衣草搭麝香，或偏中性的倫敦麝香。容量和瓶身也一起看，才容易放進每天的洗沐習慣。",
-      "columns":["沐浴乳","香氣方向","配方特色","容量"],
-      "rows":[["Shower Mate 山羊奶蜂蜜","淡甜香氣","山羊奶、麥蘆卡蜂蜜與潤澤成分","800ml"],["NARD 薰衣草麝香","花草與麝香調","以細緻泡沫與日常潔淨為主題","500ml"],["hetras. 倫敦麝香","偏中性的麝香調","弱酸性洗沐，資料列有甘油與泛醇","1013ml"]],
-      "sections":[
-        {"h":"喜歡淡甜的洗沐，先看山羊奶蜂蜜","p":["Shower Mate這款把山羊奶與麥蘆卡蜂蜜放進配方主題，搭配甘油等潤澤成分。想找偏柔和、淡甜方向的沐浴乳，可以先看它的商品介紹。","800ml按壓瓶適合放在固定的浴室位置。配毛巾或浴球送禮也容易搭配，但最好先知道對方對香味的偏好。"]},
-        {"h":"花香麝香與中性麝香，分成兩條路選","p":["NARD是薰衣草搭配麝香，喜歡花草香氣的人可先看這款。hetras. London Musk偏中性麝香方向，適合原本就偏好這類香氛的人比較。","兩款的香氣名稱能幫忙縮小範圍，但留香與濃淡沒有在同一條件下實測，這裡不替它們排香味強弱。"]},
-        {"h":"容量不同，浴室擺法也不同","p":["NARD 500ml、Shower Mate 800ml、hetras. 1013ml，是三種不同大小的瓶裝。可先看看浴室架深度，想單手按壓也要留出上方空間。","喜歡某款香味後，再搭配身體乳延伸洗後保養。沐浴乳需要沖洗，身體乳則是另一個步驟，選購時分清楚用途。"]}
+    "key": "bath",
+    "ids": [
+      "44551672286",
+      "51822431004",
+      "49914983355"
+    ],
+    "zh": {
+      "title": "香氛沐浴乳怎麼選？Shower Mate蜂蜜、NARD薰衣草麝香與hetras比較",
+      "description": "比較Shower Mate山羊奶麥蘆卡蜂蜜、NARD薰衣草麝香與hetras倫敦麝香的原料、香氣方向，並整理Shower Mate買家提到的泡沫與質地。",
+      "lead": "一瓶願意天天用的沐浴乳，除了洗乾淨，香氣和質地也重要。喜歡淡甜、花草，還是偏中性的麝香？先從這三種方向縮小範圍，再看配方與使用者回饋。",
+      "columns": [
+        "沐浴乳",
+        "香氣方向",
+        "配方特色",
+        "挑選時看什麼"
+      ],
+      "rows": [
+        [
+          "Shower Mate 山羊奶蜂蜜",
+          "淡甜香氣",
+          "山羊奶與麥蘆卡蜂蜜主題",
+          "買家對泡沫、凝膠質地的回饋"
+        ],
+        [
+          "NARD 薰衣草麝香",
+          "花草與麝香調",
+          "以細緻泡沫與日常潔淨為主題",
+          "是否喜歡薰衣草搭麝香"
+        ],
+        [
+          "hetras. 倫敦麝香",
+          "偏中性的麝香調",
+          "弱酸性洗沐，資料列有甘油、泛醇",
+          "是否偏好中性香氛"
+        ]
+      ],
+      "sections": [
+        {
+          "h": "山羊奶與蜂蜜，適合從淡甜香氣開始挑",
+          "p": [
+            "Shower Mate這款以山羊奶與麥蘆卡蜂蜜為配方主題。若平常喜歡奶香、蜂蜜這類洗沐名稱，可以先看它；實際聞起來是否喜歡，仍會因人而異。",
+            "按壓取用是它日常使用上的便利設計。不過，含有山羊奶或蜂蜜不等於人人洗後都不乾，這點可再配合下方的買家回饋來看。"
+          ]
+        },
+        {
+          "h": "薰衣草麝香與倫敦麝香，先選自己喜歡的方向",
+          "p": [
+            "NARD走薰衣草搭麝香的方向，適合原本就喜歡花草調的人認識。hetras. London Musk偏中性麝香，配方資料另列有甘油與泛醇。",
+            "香調名稱能幫忙篩選，卻不能代替實際聞香。送禮時，知道對方原本喜歡什麼香氣，比替三瓶排出香味強弱更有用。"
+          ]
+        },
+        {
+          "h": "想知道好不好用，泡沫和洗後感要分開看",
+          "p": [
+            "起泡容易、沖洗順手與洗後是否乾澀，是不同的感受。看心得時，留意對方談的是哪一點，也看有沒有說明膚況與使用方式。",
+            "沐浴乳是沖洗型產品。若洗後仍需要保養，可另搭配身體乳；香氣喜歡與否，和洗後保濕是否足夠，也可以分開判斷。"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "哪款有可參考的買家洗感回饋？",
+          "a": "下方整理Shower Mate山羊奶麥蘆卡蜂蜜款在Ksisters的公開留言，內容涉及泡沫、質地及香氣。NARD和hetras沒有在這篇套用其他香型的評價。"
+        },
+        {
+          "q": "沐浴乳的留香，可以當成香水比較嗎？",
+          "a": "這裡沒有相同條件的留香測試，不能排出持香時間。沐浴乳需要沖洗，先把香調當作選擇方向即可。"
+        }
       ]
     },
-    "en":{
-      "title":"Honey, lavender musk or London Musk? Three body washes compared",
-      "description":"Explore the scent directions and sizes of Shower Mate Goat Milk 800ml, NARD Lavender Musk 500ml and hetras. London Musk 1013ml body washes.",
-      "lead":"Choose a scent direction first: a gently sweet honey theme, lavender with musk, or a more neutral musk style. Then check the formula and bottle that will fit your shower shelf.",
-      "columns":["Body wash","Scent direction","Formula focus","Size"],
-      "rows":[["Shower Mate Goat Milk & Honey","Gently sweet","Goat milk, manuka honey and moisturising ingredients","800ml"],["NARD Lavender Musk","Floral and musk","Fine lather and everyday cleansing","500ml"],["hetras. London Musk","Neutral musk style","Mildly acidic wash; glycerin and panthenol in product information","1013ml"]],
-      "sections":[
-        {"h":"For a gently sweet shower scent","p":["Shower Mate combines a goat-milk and manuka-honey theme with ingredients such as glycerin. It is a starting point if you enjoy a softly sweet scent direction.","Its 800ml pump bottle suits a regular place in the shower. For gifting, pair with a towel only after checking the recipient's scent preferences."]},
-        {"h":"Two different approaches to musk","p":["NARD combines lavender and musk. London Musk from hetras. takes a more neutral musk direction. These names help narrow the choice without claiming that everyone experiences a scent in the same way.","We have not tested scent strength or wear time under matched conditions, so this guide does not rank their longevity."]},
-        {"h":"Match the bottle to your shelf","p":["The selections are 500ml, 800ml and 1013ml. Check shelf depth and the space above a pump bottle before choosing.","Body wash is rinsed off. Body lotion is a separate leave-on step; compare the intended use when building a routine."]}
+    "en": {
+      "title": "Honey, lavender musk or London Musk? Three body washes compared",
+      "description": "Compare honey, lavender musk and London Musk body washes by scent and formula, with attributed Shower Mate customer feedback about texture and lather.",
+      "lead": "Scent, texture and how a wash fits your routine all matter. Start with gently sweet honey, floral musk or a more neutral musk direction.",
+      "columns": [
+        "Body wash",
+        "Scent direction",
+        "Formula focus",
+        "Useful distinction"
+      ],
+      "rows": [
+        [
+          "Shower Mate Goat Milk & Honey",
+          "Gently sweet",
+          "Goat milk and manuka honey theme",
+          "Customer comments on texture and lather"
+        ],
+        [
+          "NARD Lavender Musk",
+          "Floral and musk",
+          "Fine lather and everyday cleansing",
+          "A lavender-and-musk scent direction"
+        ],
+        [
+          "hetras. London Musk",
+          "Neutral musk style",
+          "Mildly acidic wash; glycerin and panthenol",
+          "A more neutral fragrance preference"
+        ]
+      ],
+      "sections": [
+        {
+          "h": "Start with a softly sweet scent direction",
+          "p": [
+            "Shower Mate combines a goat-milk and manuka-honey theme with a pump format for everyday use. Read the customer feedback below for descriptions of its texture and lather.",
+            "The ingredients alone cannot establish how moisturised every user will feel after rinsing."
+          ]
+        },
+        {
+          "h": "Lavender musk or a more neutral musk",
+          "p": [
+            "NARD pairs lavender with musk. The hetras. London Musk selection takes a more neutral direction and lists glycerin and panthenol in its product information.",
+            "Choose by the scent family you already enjoy. There is no matched longevity test here, so these washes are not ranked by staying power."
+          ]
+        },
+        {
+          "h": "Lather, rinsing and after-wash comfort are different questions",
+          "p": [
+            "When reading feedback, notice whether the writer describes foam, texture or how skin feels after drying. Those are separate observations.",
+            "Body wash is rinsed off; lotion is a separate leave-on step when needed."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which wash has customer feedback in this guide?",
+          "a": "The attributed comments below concern the exact Shower Mate Goat Milk Manuka Honey wash. Reviews of different NARD or hetras scents are not substituted."
+        }
       ]
     }
   },
   {
-    "key":"home","ids":["24173762647","25422397537"],
-    "zh":{
-      "title":"Nellie’s洗衣粉與羊毛烘衣球差在哪？材質、用途與使用順序",
-      "description":"認識Nellie’s Laundry Soda 1.9kg濃縮洗衣粉與紐西蘭羊毛烘衣球的差異：一個用於洗衣，一個搭配烘乾機，依家中設備挑選。",
-      "lead":"同樣是Nellie’s，洗衣粉和羊毛球放進機器的時間完全不同。先從家裡的洗衣、烘衣流程想起，就能知道自己需要哪一樣，或是否要一起搭配。",
-      "columns":["品項","主要特色","使用階段","適合的設備或情境"],
-      "rows":[["Laundry Soda 洗衣粉","濃縮粉狀洗衣劑，1.9kg","洗衣階段","依包裝搭配一般或高效率洗衣機"],["羊毛烘衣球","紐西蘭羊毛，可重複使用","烘衣階段","適合家中有滾筒烘乾機的人"]],
-      "sections":[
-        {"h":"洗衣粉處理髒污，粉狀配方要保持乾燥","p":["Nellie’s Laundry Soda是濃縮粉狀洗衣用品。品牌資料說明可配合冷水或熱水，以及一般、高效率洗衣機使用，仍需依衣物與設備的指示選洗程。","這裡選的是1.9kg包裝。用完將包裝密封，取用工具也保持乾燥，較容易維持粉體狀態。"]},
-        {"h":"羊毛球在烘乾機裡，協助衣物分開","p":["羊毛烘衣球採紐西蘭羊毛，在烘衣時與衣物一起放進滾筒。球體隨滾筒移動，協助衣物分開、讓空氣流通。","它可以重複使用，適合想在烘衣階段採用羊毛配件的人。乾燥時間仍受衣量、材質與機器影響，不把品牌的使用訴求寫成每次都能縮短固定分鐘數。"]},
-        {"h":"先分步驟，再決定要添哪一樣","p":["只有洗衣需求，先看洗衣粉；家裡另有烘乾機，再認識羊毛球。兩者能在不同階段搭配，但羊毛球不負責洗掉衣物上的髒污。","如果是送新居禮物，洗衣粉較容易理解用途；烘衣球則先確認對方有設備。這個小確認，會直接影響禮物能不能派上用場。"]}
+    "key": "home",
+    "ids": [
+      "24173762647",
+      "25422397537"
+    ],
+    "zh": {
+      "title": "Nellie’s洗衣粉好用嗎？無香配方、買家回饋與羊毛烘衣球用途",
+      "description": "認識Nellie’s原版無香洗衣粉的洗淨配方、海外買家對日常衣物及運動衣的不同回饋，以及紐西蘭羊毛烘衣球的材質與用途。",
+      "lead": "喜歡衣服洗完不帶濃香，可以先認識Nellie’s原版洗衣粉。這裡把配方、買家提到的清潔感受，以及另一款羊毛烘衣球分開說，看看哪一樣用得上。",
+      "columns": [
+        "品項",
+        "主要特色",
+        "使用階段",
+        "適合的設備或情境"
+      ],
+      "rows": [
+        [
+          "Laundry Soda 洗衣粉",
+          "原版無香、濃縮粉狀洗衣劑",
+          "洗衣階段",
+          "一般與高效率洗衣機，配合洗標使用"
+        ],
+        [
+          "羊毛烘衣球",
+          "紐西蘭羊毛，可重複使用",
+          "烘衣階段",
+          "有滾筒烘乾機，想用羊毛球輔助翻動衣物"
+        ]
+      ],
+      "sections": [
+        {
+          "h": "原版無香，配方也不只是小蘇打",
+          "p": [
+            "Nellie’s Laundry Soda是配好的洗衣劑，品牌資料以四種主要成分為特色；配方列有碳酸鈉、界面活性劑等，不是單一成分的碳酸氫鈉小蘇打。",
+            "原版無香適合不希望衣服留下明顯香精味的人。品牌說明可配合冷、熱水與一般或高效率洗衣機使用，洗程仍需看衣物與機器的指示。"
+          ]
+        },
+        {
+          "h": "紐西蘭羊毛球，靠翻動與分開衣物幫忙",
+          "p": [
+            "Nellie’s羊毛烘衣球採紐西蘭羊毛，放在烘乾機裡隨衣物翻動，協助把衣物撐開，讓熱空氣較容易流通。它是可重複使用的烘衣配件。",
+            "羊毛球不負責洗掉污漬。烘乾時間受衣料、裝載量與機器影響，不能單憑放入羊毛球就保證固定縮短幾分鐘。"
+          ]
+        },
+        {
+          "h": "一般換洗與運動衣，對清潔力的期待不同",
+          "p": [
+            "平常換洗衣物，和帶有明顯汗味、油污的衣服，對洗劑的要求並不相同。下方的使用者回饋同時保留喜歡與不滿意的部分，尤其可留意運動衣的反映。",
+            "如果家裡沒有烘乾機，先看洗衣粉即可；有烘衣流程，才需要另外考慮羊毛球。兩件商品各司其職，不必綁成一套買。"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nellie’s Laundry Soda就是一般小蘇打嗎？",
+          "a": "不是。這是含碳酸鈉與界面活性劑等成分的洗衣配方，與單一碳酸氫鈉不同。"
+        },
+        {
+          "q": "羊毛球可以代替洗衣粉嗎？",
+          "a": "不行。洗衣粉在洗衣階段清潔衣物；羊毛球放進烘乾機，協助衣物翻動與空氣流通。"
+        }
       ]
     },
-    "en":{
-      "title":"Nellie’s Laundry Soda vs wool dryer balls: materials, uses and laundry steps",
-      "description":"Compare Nellie’s 1.9kg Laundry Soda and New Zealand wool dryer balls. Learn which belongs in the wash and which is a reusable tumble-dryer accessory.",
-      "lead":"They share a brand, but they belong to different steps. Start with the washing and drying equipment at home before deciding which Nellie’s product to choose.",
-      "columns":["Product","Key feature","Laundry step","Suitable setup"],
-      "rows":[["Laundry Soda","Concentrated powder detergent, 1.9kg","Washing","Standard or HE machines, following directions"],["Wool dryer balls","Reusable New Zealand wool accessories","Tumble drying","Homes with a compatible tumble dryer"]],
-      "sections":[
-        {"h":"Laundry Soda is the detergent","p":["Nellie’s describes Laundry Soda as a concentrated powder for hot or cold water and standard or HE washing machines. Match the cycle to the fabric and appliance instructions.","The selection here is 1.9kg. Seal the pack after use and keep the scoop dry to help protect the powder from moisture."]},
-        {"h":"Wool balls work during tumble drying","p":["Made with New Zealand wool, the balls move with the clothes to help separate them and allow air to circulate. They are reusable dryer accessories.","Drying time varies with the load and machine. This guide does not promise a fixed number of minutes saved."]},
-        {"h":"Choose by the step you want to change","p":["For washing, compare the detergent. For tumble drying, explore the wool balls. The two can fit different parts of the same routine, but dryer balls do not wash dirt out of clothes.","If buying a housewarming gift, confirm the recipient has a dryer before choosing dryer balls."]}
+    "en": {
+      "title": "Is Nellie’s Laundry Soda a good fit? Unscented formula, customer feedback and wool dryerballs",
+      "description": "Explore Nellie’s original unscented laundry formula, mixed customer feedback about everyday and workout loads, and the purpose of New Zealand wool dryerballs.",
+      "lead": "If you prefer laundry without a strong fragrance, start with the original unscented Laundry Soda. Its formula and customer feedback answer different questions from the wool dryerballs.",
+      "columns": [
+        "Product",
+        "Key feature",
+        "Laundry step",
+        "Suitable setup"
+      ],
+      "rows": [
+        [
+          "Laundry Soda",
+          "Original unscented concentrated powder",
+          "Washing",
+          "Regular and high-efficiency machines; follow garment care labels"
+        ],
+        [
+          "Wool dryerballs",
+          "Reusable New Zealand wool",
+          "Tumble drying",
+          "For use in a tumble dryer"
+        ]
+      ],
+      "sections": [
+        {
+          "h": "A laundry formula, rather than plain baking soda",
+          "p": [
+            "The brand highlights four primary ingredients, including sodium carbonate and a surfactant. Laundry Soda is not plain sodium bicarbonate.",
+            "The original unscented option suits a preference for laundry without a pronounced added fragrance. Follow garment and machine directions for wash settings."
+          ]
+        },
+        {
+          "h": "Wool balls help separate clothes as they tumble",
+          "p": [
+            "Nellie’s dryerballs use New Zealand wool. They move with the load, helping separate garments for air circulation, and can be reused.",
+            "They do not remove stains. Actual drying time depends on the machine, fabric and load; no fixed time saving is promised here."
+          ]
+        },
+        {
+          "h": "Everyday clothes and workout loads can be different",
+          "p": [
+            "The attributed feedback below includes both favourable everyday cleaning comments and a report of poor results on workout clothing.",
+            "Consider dryerballs only if you use a tumble dryer. They serve a separate purpose from detergent."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Laundry Soda plain baking soda?",
+          "a": "No. It is a laundry formula with ingredients including sodium carbonate and a surfactant, rather than plain sodium bicarbonate."
+        }
       ]
     }
   }
